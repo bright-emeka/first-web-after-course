@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learner Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="home-icon" title="Home">🏠</span>
+      <span class="brand-name">Bright Emmanuel Emeka</span>
+    </div>
+    <nav class="navbar">
+      <a href="#about">About</a>
+      <a href="#projects">Project details</a>
+      <a href="#skills">Skills</a>
+      <a href="#recommendations">Recommendations</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="card">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <img src="img/Me.jpg" alt="Profile of Bright" class="profile-photo" />
+        <div>
+          <h3>Bright Emmanuel Emeka</h3>
+          <p>
+            Software engineering student from Nigeria
+            I'm passionate about building accessible web applications that solve real-world problems
+            My current focus is on full-stack development with a strong interest in cloud technologies
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><span class="skill-logo">💻</span><span>JavaScript</span></div>
+        <div class="skill-item"><span class="skill-logo">🎨</span><span>CSS3 & Responsive Design</span></div>
+        <div class="skill-item"><span class="skill-logo">🔧</span><span>Node.js & Express</span></div>
+        <div class="skill-item"><span class="skill-logo">☁️</span><span>AWS Cloud Deployment</span></div>
+      </div>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <article class="project-item">
+          <h3>EcoMarket Inventory Tracker</h3>
+          <p>React-based inventory management with barcode scanning and carbon-impact analytics for local sustainable stores.</p>
+        </article>
+        <article class="project-item">
+          <h3>StudyBuddy Skill Matcher</h3>
+          <p>Progressive Web App that connects learners by analyzed skill overlap with interactive learning goals and badge rewards.</p>
+        </article>
+        <article class="project-item">
+          <h3>RecipePlanner AI</h3>
+          <p>Full-stack app that builds weekly meal plans from user dietary preferences and generates shopping lists automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="recommendations" class="card">
+      <h2>Recommendations</h2>
+      <div id="recommendationList" class="recommendation-list">
+        <blockquote>
+          <p>“Avery is an exceptional collaborator, always delivering creative code and clear documentation.”</p>
+          <footer>— Camila R., UX Manager</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Their modular architecture in project work made updates effortless and improved performance across the board.”</p>
+          <footer>— Jordan B., Senior Engineer</footer>
+        </blockquote>
+        <blockquote>
+          <p>“Avery's proactive learning approach and mentorship have positively influenced our team’s efficiency.”</p>
+          <footer>— Priya S., Product Lead</footer>
+        </blockquote>
+      </div>
+
+      <form id="recommendationForm" class="recommendation-form">
+        <h3>I strongly recommen using VScode</h3>
+        <textarea id="newRecommendationText" placeholder="Write recommendation text" required></textarea>
+        <input id="newRecommendationAuthor" type="text" placeholder="Author name" required />
+        <button type="submit">Submit Recommendation</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('recommendationForm');
+    const list = document.getElementById('recommendationList');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = document.getElementById('newRecommendationText').value.trim();
+      const author = document.getElementById('newRecommendationAuthor').value.trim();
+      if (!text || !author) return;
+      const blockquote = document.createElement('blockquote');
+      const p = document.createElement('p');
+      p.textContent = `“${text}”`;
+      const footer = document.createElement('footer');
+      footer.textContent = `— ${author}`;
+      blockquote.appendChild(p);
+      blockquote.appendChild(footer);
+      list.appendChild(blockquote);
+      form.reset();
+      alert('Recommendation submitted successfully! Thank you.');
+    });
+  </script>
+</body>
+</html>
